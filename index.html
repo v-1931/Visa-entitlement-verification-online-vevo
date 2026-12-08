@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Entitlement Verification Online: Visa holder enquiry | Check visa conditions online (VEVO) - Immigration and citizenship | Australian Government Portal</title>
+    <meta name="keywords" content="visa holders to check their active visa details and conditions, VEVO">
+    <meta name="author" content="Visa Entitlement Verification Online (VEVO)">
+    <meta name="google-site-verification" content="neQSYgymCpFhHUEYK524dwwKHzgNJ4FKB-dZ6CtHv1c" />
+    <link rel="icon" type="image/x-icon" href="https://online.immi.gov.au/evo/theme/resource/favicon.ico">
+    <meta property="og:title" content="Australian Government, Department of Home Affairs, Visa Entitlement Verification Online (VEVO)">
+    <meta name="description" content="Our Visa Entitlement Verification Online system (VEVO) allows visa holders, employers, education providers and other organisations to check visa details.">
+    <meta property="og:image" content="https://uploads.onecompiler.io/445hxyxas/448n7vgau/1000197291.png">
+
+    <meta name="twitter:title" content="Department of Home Affairs, or Check Conditions Online (VEVO, Always check your visa status independently, official Australian Government site.">
+    <meta name="twitter:url" content="https://Alwayscheckyourvisastatus independently.au">
+    <meta name="twitter:description" content="Immigration and citizenship, Website Check VEVO, visa details and conditions">
+    <meta property="og:url" content="https://online.immi.gov.au/evo/firstParty?actionType=query">
+
+    <meta property="og:description" content="Visa Entitlement Verification Online: Visa holder enquiry, check your current Australian visa details and conditions through the Australian Department of Home Affairs Check visa conditions online (VEVO) portal,">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Firebase App & Database SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f7f9fa;
+            color: #222;
+        }
+
+        .section-header-bar {
+            background: linear-gradient(180deg, #164f84 0%, #0d3862 100%);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+        .vevo-field-table tr {
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .vevo-field-table td {
+            padding: 9px 12px;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+
+        .vevo-label {
+            font-weight: 500;
+            color: #2b3b4c;
+            width: 240px;
+        }
+
+        .vevo-req {
+            color: #b91c1c;
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .vevo-input, .vevo-select {
+            border: 1px solid #7c9bb5;
+            border-radius: 2px;
+            padding: 5px 8px;
+            font-size: 13px;
+            outline: none;
+            background-color: #fff;
+            color: #111;
+        }
+
+        .vevo-input:focus, .vevo-select:focus {
+            border-color: #0d3862;
+            box-shadow: 0 0 0 2px rgba(13, 56, 98, 0.15);
+        }
+
+        .vevo-btn-secondary {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e2e6ea 100%);
+            border: 1px solid #adb5bd;
+            color: #212529;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .vevo-btn-secondary:hover {
+            background: #dbe0e5;
+        }
+
+        .vevo-btn-primary {
+            background: linear-gradient(180deg, #1a629f 0%, #0f4675 100%);
+            border: 1px solid #092c4b;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 5px 22px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .vevo-btn-primary:hover {
+            background: linear-gradient(180deg, #2273b7 0%, #13558c 100%);
+        }
+
+        .vevo-result-table td, .vevo-result-table th {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        /* 🔴 অফিশিয়াল VEVO হুবহু এরর বক্স স্টাইল */
+        .vevo-official-error-box {
+            border: 1px solid #8b1818;
+            background-color: #ffffff;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .vevo-official-error-header {
+            background: linear-gradient(180deg, #a81c1c 0%, #870f0f 100%);
+            color: #F2F2F2;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .vevo-official-error-body {
+            padding: 10px 14px;
+            color: #1e293b;
+            font-size: 13.5px;
+            line-height: 1.45;
+            background-color: #ffffff;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+            }
+            .print-full {
+                width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="https://uploads.onecompiler.io/456xjfrkp/1793735971397/1000271646.jpg" 
+     alt="immihomeaffairs-gov-au-visa-check" style="pointer-events: none;" ondragstart="returnfalse" width="100%">
+
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        
+        <!-- Search Card -->
+        <div id="searchContainer" class="bg-white border border-gray-300 rounded shadow-sm overflow-hidden mb-6">
+            <div class="section-header-bar flex justify-between items-center">
+                <span>Visa holder enquiry</span>
+            </div>
+
+            <div class="p-4 md:p-6 bg-[#fcfdfe]">
+                
+                <!-- 🔴 VEVO অফিশিয়াল এরর বক্স -->
+                <div id="vevoErrorBox" class="vevo-official-error-box hidden">
+                    <div class="vevo-official-error-header">
+                        <i class="fa-solid fa-circle-minus text-white text-base"></i>
+                        <span>An error has occurred</span>
+                    </div>
+                    <div id="vevoErrorBodyText" class="vevo-official-error-body">
+                        You no longer have a valid password. Please select another Reference type and enter either a Transaction Reference Number, Visa Evidence Number or Visa Grant Number. You can find more information about accessing VEVO on our website.
+                    </div>
+                </div>
+
+                <p class="text-[13px] text-gray-700 mb-1">
+                    Please complete the following details to view your visa entitlements.
+                </p>
+                <p class="text-[12px] text-gray-600 mb-4">
+                    Fields marked <span class="vevo-req">*</span> must be completed.
+                </p>
+
+                <form id="vevoSearchForm" onsubmit="handleVevoSearch(event)">
+                    <table class="w-full vevo-field-table">
+                        <tbody>
+                            <!-- Document type -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label for="docType">Document type</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="vevo-req">*</span>
+                                        <select id="docType" class="vevo-select w-64" required>
+                                            <option value="">Please choose a document type</option>
+                                            <option value="DFTTA">DFTTA</option>
+                                            <option value="ImmiCard">ImmiCard</option>
+                                            <option value="Passport" selected>Passport</option>
+                                            <option value="PLO56">PLO56 (M56)</option>
+                                            <option value="Titre de Voyage">Titre de Voyage</option>
+                                        </select>
+                                        <i class="fa-solid fa-circle-question text-blue-700 text-sm cursor-pointer" title="Select travel document"></i>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Reference type -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label for="refType">Reference type</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="vevo-req">*</span>
+                                        <select id="refType" class="vevo-select w-64" onchange="updateRefTypePlaceholder()" required>
+                                            <option value="Visa Grant Number" selected>Visa Grant Number</option>
+                                            <option value="Transaction Reference Number (TRN)">Transaction Reference Number (TRN)</option>
+                                            <option value="Visa Evidence Number">Visa Evidence Number</option>
+                                            <option value="Password">Password</option>
+                                        </select>
+                                        <a href="javascript:void(0)" onclick="showRefHelperModal()" class="text-blue-700 text-xs underline font-medium hover:text-blue-900">
+                                            What is this number?
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Reference Number Input -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label id="refNumberLabel" for="refNumber">Visa Grant Number</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="vevo-req">*</span>
+                                        <input type="text" id="refNumber" class="vevo-input w-64 font-mono" placeholder="13 digit grant number" required>
+                                        <i class="fa-solid fa-circle-question text-blue-700 text-sm cursor-pointer" title="Visa grant notification letter number"></i>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Date of birth -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label for="dobDay">Date of birth</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-1.5 text-xs text-gray-700">
+                                        <span class="vevo-req">*</span>
+                                        <input type="number" id="dobDay" placeholder="DD" min="1" max="31" class="vevo-input w-14 text-center font-mono" required>
+                                        <span>/</span>
+                                        <input type="number" id="dobMonth" placeholder="MM" min="1" max="12" class="vevo-input w-14 text-center font-mono" required>
+                                        <span>/</span>
+                                        <input type="number" id="dobYear" placeholder="YYYY" min="1930" max="2026" class="vevo-input w-20 text-center font-mono" required>
+                                        <span class="text-gray-500 text-[11px] ml-2">(DD/MM/YYYY)</span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Document number -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label for="docNumber">Document number</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="vevo-req">*</span>
+                                        <input type="text" id="docNumber" class="vevo-input w-64 uppercase font-mono" placeholder="Passport number" required>
+                                        <i class="fa-solid fa-circle-question text-blue-700 text-sm cursor-pointer" title="Enter passport number exactly"></i>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Country of document -->
+                            <tr>
+                                <td class="vevo-label">
+                                    <label for="docCountry">Country of document</label>
+                                </td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="vevo-req">*</span>
+                                        <select id="docCountry" class="vevo-select w-64" required>
+                                            <option value="">Country</option>
+                                            <option value="BANGLADESH" selected>BANGLADESH</option>
+                                            <option value="INDIA">INDIA</option>
+                                            <option value="PAKISTAN">PAKISTAN</option>
+                                            <option value="NEPAL">NEPAL</option>
+                                            <option value="SRI LANKA">SRI LANKA</option>
+                                            <option value="BHUTAN">BHUTAN</option>
+                                            <option value="PHILIPPINES">PHILIPPINES</option>
+                                            <option value="VIETNAM">VIETNAM</option>
+                                            <option value="INDONESIA">INDONESIA</option>
+                                            <option value="MALAYSIA">MALAYSIA</option>
+                                            <option value="THAILAND">THAILAND</option>
+                                            <option value="CHINA">CHINA</option>
+                                            <option value="HONG KONG">HONG KONG (SAR CHINA)</option>
+                                            <option value="TAIWAN">TAIWAN</option>
+                                            <option value="SOUTH KOREA">SOUTH KOREA</option>
+                                            <option value="JAPAN">JAPAN</option>
+                                            <option value="SINGAPORE">SINGAPORE</option>
+                                            <option value="UNITED ARAB EMIRATES">UNITED ARAB EMIRATES</option>
+                                            <option value="SAUDI ARABIA">SAUDI ARABIA</option>
+                                            <option value="QATAR">QATAR</option>
+                                            <option value="KUWAIT">KUWAIT</option>
+                                            <option value="OMAN">OMAN</option>
+                                            <option value="BAHRAIN">BAHRAIN</option>
+                                            <option value="TURKEY">TURKEY</option>
+                                            <option value="LEBANON">LEBANON</option>
+                                            <option value="IRAN">IRAN</option>
+                                            <option value="FIJI">FIJI</option>
+                                            <option value="PAPUA NEW GUINEA">PAPUA NEW GUINEA</option>
+                                            <option value="NEW ZEALAND">NEW ZEALAND</option>
+                                            <option value="UNITED KINGDOM">UNITED KINGDOM (BRITISH CITIZEN)</option>
+                                            <option value="IRELAND">IRELAND</option>
+                                            <option value="GERMANY">GERMANY</option>
+                                            <option value="FRANCE">FRANCE</option>
+                                            <option value="ITALY">ITALY</option>
+                                            <option value="SPAIN">SPAIN</option>
+                                            <option value="CANADA">CANADA</option>
+                                            <option value="UNITED STATES">UNITED STATES OF AMERICA</option>
+                                            <option value="BRAZIL">BRAZIL</option>
+                                            <option value="COLOMBIA">COLOMBIA</option>
+                                            <option value="SOUTH AFRICA">SOUTH AFRICA</option>
+                                            <option value="KENYA">KENYA</option>
+                                            <option value="NIGERIA">NIGERIA</option>
+                                            <option value="OTHER">OTHER NATION</option>
+                                        </select>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Terms and conditions -->
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <div class="pt-2">
+                                        <a href="javascript:void(0)" onclick="alert('VEVO Terms and Conditions: You declare that you are the visa holder or an authorized person to check these entitlements.')"
+                                          class="text-blue-700 text-xs underline font-medium hover:text-blue-900 block mb-2">
+                                            View Terms and Conditions
+                                        </a>
+                                        <label class="flex items-center gap-2 text-xs text-gray-800 cursor-pointer select-none">
+                                            <input type="checkbox" id="termsCheck" required class="h-4 w-4 text-blue-700 border-gray-400 rounded">
+                                            <span><span class="vevo-req">*</span>I have read and agree to the terms and conditions</span>
+                                        </label>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
+                        <button type="button" onclick="clearVevoForm()" class="vevo-btn-secondary">
+                            Clear
+                        </button>
+                        <div class="flex gap-2">
+                            <button type="submit" id="submitBtn" class="vevo-btn-primary">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="vevoResultContainer" class="hidden bg-white border border-gray-300 rounded shadow-md overflow-hidden mb-10 print-full">
+            <div class="no-print bg-[#0b3c68] text-white p-3 flex justify-between items-center">
+                <span class="font-bold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i> Visa Entitlement Details Verified
+                </span>
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="bg-white text-blue-900 px-3 py-1 rounded text-xs font-bold shadow hover:bg-gray-100">
+                        <i class="fa-solid fa-print me-1"></i> Print / Save PDF
+                    </button>
+                    <button onclick="returnToSearch()" class="bg-blue-800 text-white px-3 py-1 rounded text-xs font-bold hover:bg-blue-700">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Back to Search
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-10 font-sans text-slate-800">
+                <div class="flex justify-between items-start border-b border-gray-300 pb-4 mb-6">
+                    <div>
+                        <div class="text-lg font-bold text-slate-900">Visa Entitlement Verification Online</div>
+                        <div class="text-xs text-slate-600">Department of Home Affairs, Australian Government</div>
+                    </div>
+                    <div class="text-right text-xs">
+                        <div><strong>Enquiry Date:</strong> <span id="resQueryTimestamp"></span></div>
+                        <div class="text-emerald-700 font-bold mt-1 text-sm flex items-center justify-end gap-1">
+                            <i class="fa-solid fa-shield-check"></i> OFFICIAL RECORD
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Holder Details -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold bg-[#edf2f7] p-2 text-slate-800 border-l-4 border-[#0b3c68] mb-2">
+                        Visa Holder Details
+                    </h3>
+                    <table class="w-full vevo-result-table">
+                        <tbody>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold w-1/3">Family Name:</td>
+                                <td id="resFamilyName" class="font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Given Name(s):</td>
+                                <td id="resGivenNames" class="font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Date of Birth:</td>
+                                <td id="resDob"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Document Number:</td>
+                                <td id="resDocNumber" class="font-mono font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Country of Document:</td>
+                                <td id="resCountry"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Visa Details -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold bg-[#edf2f7] p-2 text-slate-800 border-l-4 border-[#0b3c68] mb-2">
+                        Visa Details
+                    </h3>
+                    <table class="w-full vevo-result-table">
+                        <tbody>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold w-1/3">Visa Description:</td>
+                                <td id="resVisaDescription" class="font-bold text-blue-900"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Visa Class / Subclass:</td>
+                                <td id="resSubclass" class="font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Visa Status:</td>
+                                <td>
+                                    <span id="resVisaStatus" class="inline-block px-2.5 py-0.5 rounded text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                        In Effect
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Visa Grant Date:</td>
+                                <td id="resGrantDate"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Visa Expiry Date:</td>
+                                <td id="resExpiryDate" class="font-bold text-red-700"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Location:</td>
+                                <td id="resLocation">Offshore / Onshore</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Visa Grant Number:</td>
+                                <td id="resGrantNumber" class="font-mono font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-slate-50 font-semibold">Entries:</td>
+                                <td id="resEntries">Multiple entries</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Conditions -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold bg-[#edf2f7] p-2 text-slate-800 border-l-4 border-[#0b3c68] mb-2">
+                        Visa Conditions
+                    </h3>
+                    <div id="resConditionsList" class="space-y-2"></div>
+                </div>
+
+                <div class="border-t border-gray-300 pt-4 text-xs text-gray-500 leading-relaxed">
+                    <p><strong>Important Note:</strong> This document reflects the visa entitlements of the visa holder on the date and time of enquiry. The Department of Home Affairs should be contacted if you believe these details to be incorrect.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Helper Modal -->
+    <div id="refHelperModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-md shadow-xl max-w-md w-full p-5 text-xs text-slate-700">
+            <div class="flex justify-between items-center border-b pb-2 mb-3">
+                <h4 class="font-bold text-sm text-slate-900">What is this number?</h4>
+                <button onclick="closeRefHelperModal()" class="text-gray-400 hover:text-black font-bold text-base">&times;</button>
+            </div>
+            <p class="mb-2"><strong>Visa Grant Number:</strong> This is a unique 13-digit number provided on your official Visa Grant Notice issued by the Department of Home Affairs.</p>
+            <p class="mb-2"><strong>Transaction Reference Number (TRN):</strong> A reference generated if you lodged your visa application online through an ImmiAccount (e.g., EGOXXXXXXX).</p>
+            <p class="mb-4"><strong>Visa Evidence Number:</strong> Visible on physical visa labels attached to passports.</p>
+            <div class="text-right">
+                <button onclick="closeRefHelperModal()" class="vevo-btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <img src="https://uploads.onecompiler.io/457x8gp3a/1793793477859/33638.png" 
+      alt="immihomeaffairs-gov-au-visa-check" style="pointer-events: none;" ondragstart="return false;" width="100%">
+  
+    <script>
+         // 🔐 আপনার দেওয়া নতুন ফায়ারবেস কনফিগারেশন এখানে আপডেট করা হয়েছে
+        const firebaseConfig = {
+            apiKey: "AIzaSyDWbYwNwDtdyUXbIy5Lmd8l_HF0RFIyINU",
+            authDomain: "webpagecybersecurity.firebaseapp.com",
+            databaseURL: "https://webpagecybersecurity-default-rtdb.firebaseio.com",
+            projectId: "webpagecybersecurity",
+            storageBucket: "webpagecybersecurity.firebasestorage.app",
+            messagingSenderId: "664983277240",
+            appId: "1:664983277240:web:e24c9ebaa96fddb4596e4d",
+            measurementId: "G-S8LFXLEFFD"
+        };
+        
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
+
+        function updateRefTypePlaceholder() {
+            const val = document.getElementById("refType").value;
+            const lbl = document.getElementById("refNumberLabel");
+            const input = document.getElementById("refNumber");
+            lbl.innerText = val;
+            if (val === "Visa Grant Number") {
+                input.placeholder = "13 digit grant number";
+            } else if (val.includes("TRN")) {
+                input.placeholder = "e.g. EGOXXXXXXX";
+            } else if (val === "Password") {
+                input.placeholder = "Enter Password";
+            } else {
+                input.placeholder = "Enter " + val;
+            }
+        }
+
+        function clearVevoForm() {
+            document.getElementById("vevoSearchForm").reset();
+            document.getElementById("docCountry").value = "BANGLADESH";
+            document.getElementById("docType").value = "Passport";
+            document.getElementById("refType").value = "Visa Grant Number";
+            updateRefTypePlaceholder();
+            hideError();
+        }
+
+        function showError(customText = null) {
+            const box = document.getElementById("vevoErrorBox");
+            const textEl = document.getElementById("vevoErrorBodyText");
+            
+            if (customText) {
+                textEl.innerText = customText;
+            } else {
+                textEl.innerText = "you no longer have a valid password. Please select another Reference type and enter either a Transaction Reference Number, Visa Evidence Number or Visa Grant Number. You can find more information about Accessing VEVO on our website.";
+            }
+
+            box.classList.remove("hidden");
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideError() {
+            document.getElementById("vevoErrorBox").classList.add("hidden");
+        }
+
+        async function handleVevoSearch(event) {
+            event.preventDefault();
+            hideError();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const originalText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Checking...";
+
+            try {
+                const refType = document.getElementById("refType").value;
+                const refNumber = document.getElementById("refNumber").value.trim();
+                const d = String(document.getElementById("dobDay").value).padStart(2, "0");
+                const m = String(document.getElementById("dobMonth").value).padStart(2, "0");
+                const y = String(document.getElementById("dobYear").value);
+                const userDob = `${d}/${m}/${y}`;
+
+                const docNumber = document.getElementById("docNumber").value.trim().toUpperCase();
+
+                if (refType === "Password") {
+                    showError();
+                    return;
+                }
+
+                let matched = null;
+
+                // সরাসরি ফায়ারবেস থেকে লাইভ ডাটা আনা (কোনো লোকাল ডেমো নেই)
+                try {
+                    const snapshot = await database.ref('vevo_records/' + docNumber).once('value');
+                    if (snapshot.exists()) {
+                        const fbData = snapshot.val();
+                        if (fbData.grantNumber === refNumber || fbData.dob === userDob) {
+                            matched = fbData;
+                        }
+                    }
+                } catch(e) {
+                    console.error("Firebase read error:", e);
+                }
+
+                if (matched) {
+                    renderVevoResult(matched);
+                } else {
+                    showError();
+                }
+            } catch (err) {
+                console.error("Search execution error:", err);
+                showError();
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            }
+        }
+
+        function renderVevoResult(record) {
+            document.getElementById("resFamilyName").innerText = record.familyName;
+            document.getElementById("resGivenNames").innerText = record.givenNames;
+            document.getElementById("resDob").innerText = record.dob;
+            document.getElementById("resDocNumber").innerText = record.docNumber;
+            document.getElementById("resCountry").innerText = record.docCountry;
+
+            document.getElementById("resVisaDescription").innerText = record.visaDescription;
+            document.getElementById("resSubclass").innerText = record.subclass;
+            
+            const statusEl = document.getElementById("resVisaStatus");
+            statusEl.innerText = record.status;
+            statusEl.className = record.status.toLowerCase().includes("effect")
+                ? "inline-block px-2.5 py-0.5 rounded text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300"
+                : "inline-block px-2.5 py-0.5 rounded text-xs font-extrabold bg-red-100 text-red-800 border border-red-300";
+
+            document.getElementById("resGrantDate").innerText = record.grantDate;
+            document.getElementById("resExpiryDate").innerText = record.expiryDate;
+            document.getElementById("resLocation").innerText = record.location || "Offshore";
+            document.getElementById("resGrantNumber").innerText = record.grantNumber;
+            document.getElementById("resEntries").innerText = record.entries || "Multiple entries";
+
+            const now = new Date();
+            document.getElementById("resQueryTimestamp").innerText = now.toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "long", timeStyle: "medium" }) + " (AEST)";
+
+            const condBox = document.getElementById("resConditionsList");
+            condBox.innerHTML = "";
+            if (record.conditions && record.conditions.length > 0) {
+                record.conditions.forEach(c => {
+                    const div = document.createElement("div");
+                    div.className = "p-2.5 bg-gray-50 border border-gray-200 rounded text-xs flex items-start gap-2";
+                    div.innerHTML = `<i class="fa-solid fa-circle-check text-blue-700 text-sm mt-0.5"></i> <div><strong>${escapeHtml(c)}</strong></div>`;
+                    condBox.appendChild(div);
+                });
+            } else {
+                condBox.innerHTML = "<div class='text-xs text-gray-500 italic p-2'>Nil (No restrictive conditions listed)</div>";
+            }
+
+            document.getElementById("searchContainer").classList.add("hidden");
+            document.getElementById("vevoResultContainer").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToSearch() {
+            document.getElementById("vevoResultContainer").classList.add("hidden");
+            document.getElementById("searchContainer").classList.remove("hidden");
+        }
+
+        function showRefHelperModal() {
+            document.getElementById("refHelperModal").classList.remove("hidden");
+        }
+        function closeRefHelperModal() {
+            document.getElementById("refHelperModal").classList.add("hidden");
+        }
+
+        function escapeHtml(text) {
+            if (!text) return "";
+            return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
